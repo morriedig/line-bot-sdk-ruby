@@ -334,6 +334,19 @@ module Line
       end
 
       # @deprecated
+      # Display a loading animation in one-on-one chats between users and LINE Official Accounts.
+      #
+      # @param to [String] User ID
+      # @param second [Integer] Number of seconds to display the animation (5-60, multiples of 5)
+      #
+      # @return [Net::HTTPResponse]
+      def loading_animation(to, second, headers: {}, payload: {})
+        channel_token_required
+        endpoint_path = '/bot/chat/loading/start'
+        payload = payload.merge({ chatId: to, loadingSeconds: second }).to_json
+        post(endpoint, endpoint_path, payload, credentials.merge(headers))
+      end
+
       # This is deprecated.
       # Please use {Line::Bot::V2::MessagingApi::ApiClient#multicast} instead.
       #
